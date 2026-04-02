@@ -1,0 +1,57 @@
+let score = 0;
+let timeLeft = 10;
+let timerInterval;
+let gameActive = false;
+
+const ball = document.getElementById("ball");
+const scoreDisplay = document.getElementById("score");
+const timerDisplay = document.getElementById("timer");
+const startBtn = document.getElementById("start-btn");
+const gameArea = document.getElementById("game-area");
+
+ball.addEventListener("click", () => {
+  if (gameActive) {
+    score++;
+    scoreDisplay.textContent = score;
+    moveBall();
+  }
+});
+
+startBtn.addEventListener("click", startGame);
+
+function startGame() {
+  score = 0;
+  timeLeft = 10;
+  scoreDisplay.textContent = score;
+  timerDisplay.textContent = timeLeft;
+  gameActive = true;
+  startBtn.disabled = true;
+
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    timerDisplay.textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+      endGame();
+    }
+  }, 1000);
+}
+
+function endGame() {
+  clearInterval(timerInterval);
+  gameActive = false;
+  startBtn.disabled = false;
+  alert("게임 종료! 최종 점수: " + score);
+}
+
+function moveBall() {
+  const areaWidth = gameArea.clientWidth;
+  const areaHeight = gameArea.clientHeight;
+  const ballSize = ball.offsetWidth;
+
+  const randomX = Math.floor(Math.random() * (areaWidth - ballSize));
+  const randomY = Math.floor(Math.random() * (areaHeight - ballSize));
+
+  ball.style.left = randomX + "px";
+  ball.style.top = randomY + "px";
+}
